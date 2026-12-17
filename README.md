@@ -369,6 +369,8 @@
       white-space: nowrap;
       min-height: 36px;
     }
+    .action-btn.login-action { background: #16a34a; color: #ffffff; border-color: #15803d; }
+    .action-btn.login-action:hover { background: #15803d; }
     .action-btn.primary-action { background: var(--fire-red); color: #ffffff; border-color: var(--fire-red); }
     .action-btn.logout-action { background: #0f172a; color: #fbbf24; border-color: #0f172a; }
     .action-btn.logout-action:hover { background: #991b1b; color: #ffffff; border-color: #991b1b; }
@@ -687,6 +689,9 @@
       <button type="button" class="j-btn j-btn-red" style="width: 100%;" id="portal-login-btn" onclick="checkPortalPassword()">
         <i class="fa-solid fa-unlock-keyhole"></i> SİSTEME GİRİŞ YAP
       </button>
+      <button type="button" class="j-btn j-btn-light" style="width: 100%; margin-top: 8px;" onclick="closePortalLockScreen()">
+        <i class="fa-solid fa-xmark"></i> Vazgeç / Kısıtlı Görünüme Dön
+      </button>
       <p id="portal-lock-error" style="color: #dc2626; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none;"></p>
     </div>
   </div>
@@ -779,6 +784,9 @@
           </div>
         </div>
         <div class="top-actions" id="top-right-actions">
+          <button type="button" class="action-btn login-action" id="btn-top-login" onclick="openPortalLoginModal()" title="T.C. Kimlik Numarası ile Giriş Yap">
+            <i class="fa-solid fa-right-to-bracket"></i> <span>Giriş Yap</span>
+          </button>
           <button type="button" class="action-btn" onclick="syncAllFromSheet(true)" title="Google Sheet ile Senkronize Et">
             <i class="fa-solid fa-rotate"></i> <span>Senkronize</span>
           </button>
@@ -1377,9 +1385,14 @@
       );
     }
 
-    /* 1. MADDE: T.C. KAYITLI OLMAYAN KULLANICILAR EKLEME, DÜZENLEME, SİLME YAPAMAZ */
     function isRestrictedGuestUser() {
       return !isRegisteredTcUser();
+    }
+
+    function updateTopLoginButtonVisibility() {
+      const loginBtn = document.getElementById("btn-top-login");
+      if (!loginBtn) return;
+      loginBtn.style.display = isRegisteredTcUser() ? "none" : "inline-flex";
     }
 
     function getRestrictedAllowedTabKeys() {
@@ -1390,7 +1403,6 @@
       return isRestrictedGuestUser() ? "FİRMALAR" : "ANA EKRAN";
     }
 
-    /* 2. MADDE: T.C. KAYITLI OLMAYAN KULLANICILAR SADECE FİRMALAR, ACİL DURUM TELEFONLARI VE HİDRANT SEKMELERİNİ GÖRÜR */
     function canUserAccessTab(tabKey, title) {
       if (isAdminAuthenticated || currentSessionUser.role === "ADMIN") return true;
       if (isRestrictedGuestUser()) {
@@ -1438,6 +1450,7 @@
       if (Array.isArray(data.logs)) state.logs = data.logs;
       if (Array.isArray(data.announcements)) state.announcements = data.announcements;
       if (data.modules && typeof data.modules === "object") state.modules = Object.assign({}, state.modules, data.modules);
+      updateTopLoginButtonVisibility();
       renderMenu();
       renderHomeCards();
       renderAnnouncementsFeed();
@@ -1454,6 +1467,7 @@
       const lbl = document.getElementById("sync-status-label");
       if (!hasBackend()) {
         if (lbl) lbl.innerText = "Yerel Mod • Google Sheet URL Bağlı";
+        updateTopLoginButtonVisibility();
         renderMenu(); renderHomeCards(); renderAnnouncementsFeed(); renderPersonnelProfileView();
         return;
       }
@@ -1488,6 +1502,7 @@
         if (savedRole === "ADMIN" && savedTc === ADMIN_TC) isAdminAuthenticated = true;
       }
 
+      updateTopLoginButtonVisibility();
       renderMenu();
       renderHomeCards();
       renderAdminNewPersonnelTabs();
@@ -1672,6 +1687,23 @@
       }
     }
 
+    function openPortalLoginModal() {
+      const tcEl = document.getElementById("portal-tc-input");
+      const passEl = document.getElementById("portal-pass-input");
+      const errEl = document.getElementById("portal-lock-error");
+      if (tcEl) tcEl.value = "";
+      if (passEl) passEl.value = "";
+      if (errEl) errEl.style.display = "none";
+      document.getElementById("portal-lock-screen").style.display = "flex";
+      setTimeout(() => { if (tcEl) tcEl.focus(); }, 60);
+    }
+
+    function closePortalLockScreen() {
+      const errEl = document.getElementById("portal-lock-error");
+      if (errEl) errEl.style.display = "none";
+      document.getElementById("portal-lock-screen").style.display = "none";
+    }
+
     /* ÜST ÇIKIŞ BUTONU -> ŞİFRE GİRİŞ EKRANINI AÇAR */
     function logoutPortal() {
       isAdminAuthenticated = false;
@@ -1681,6 +1713,7 @@
       sessionStorage.removeItem("portal_session_name");
       sessionStorage.removeItem("portal_session_role");
       sessionStorage.removeItem("portal_session_tabs");
+      updateTopLoginButtonVisibility();
       renderMenu();
       renderHomeCards();
       renderPersonnelProfileView();
@@ -1704,7 +1737,7 @@
       const wrap = document.getElementById("personnel-profile-content");
       if (!wrap) return;
       if (!currentSessionUser.tc) {
-        wrap.innerHTML = `<div class="java-card"><div class="java-card-header"><div class="java-card-title"><i class="fa-solid fa-id-card"></i> ÖZLÜK BİLGİLERİM</div></div><p style="font-size:13.5px;color:#334155;margin-bottom:12px;">Özlük bilgilerinizi görüntülemek için T.C. Kimlik Numaranız ile giriş yapmalısınız.</p><button type="button" class="j-btn j-btn-red" onclick="document.getElementById('portal-lock-screen').style.display='flex';"><i class="fa-solid fa-right-to-bracket"></i> T.C. ile Giriş Yap</button></div>`;
+        wrap.innerHTML = `<div class="java-card"><div class="java-card-header"><div class="java-card-title"><i class="fa-solid fa-id-card"></i> ÖZLÜK BİLGİLERİM</div></div><p style="font-size:13.5px;color:#334155;margin-bottom:12px;">Özlük bilgilerinizi görüntülemek için T.C. Kimlik Numaranız ile giriş yapmalısınız.</p><button type="button" class="j-btn j-btn-red" onclick="openPortalLoginModal()"><i class="fa-solid fa-right-to-bracket"></i> T.C. ile Giriş Yap</button></div>`;
         return;
       }
       const rec = getCurrentUserProfileRecord();
@@ -1738,6 +1771,7 @@
       sessionStorage.setItem("portal_session_name", userObj.name || "");
       sessionStorage.setItem("portal_session_role", userObj.role || "USER");
       sessionStorage.setItem("portal_session_tabs", JSON.stringify(userObj.allowedTabs || ["ALL"]));
+      updateTopLoginButtonVisibility();
     }
 
     async function checkPortalPassword() {
@@ -1781,7 +1815,6 @@
         return;
       }
 
-      /* T.C. KAYITLI DEĞİLSE KISITLI GİRİŞ (SADECE FİRMALAR, ACİL DURUM TELEFONLARI, HİDRANT; EKLEME/DÜZENLEME/SİLME YOK) */
       persistSessionUser({ tc: "", name: "Kısıtlı Kullanıcı", role: "GUEST_RESTRICTED", allowedTabs: getRestrictedAllowedTabKeys() });
       document.getElementById("portal-lock-screen").style.display = "none";
       errEl.style.display = "none";
@@ -2377,7 +2410,7 @@
         </div>
       ` : "";
 
-      const guestNoticeHtml = guestRestricted ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;"><i class="fa-solid fa-lock"></i> T.C. Kimlik Numarası kayıtlı olmadığı için bu hesap kısıtlıdır: ekleme, düzenleme ve silme işlemleri kapalıdır.</div>` : "";
+      const guestNoticeHtml = guestRestricted ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;"><i class="fa-solid fa-lock"></i> T.C. Kimlik Numarası kayıtlı olmadığı için bu hesap kısıtlıdır: ekleme, düzenleme ve silme işlemleri kapalıdır. Kayıtlı T.C. ile giriş yapmak için üstteki <strong>Giriş Yap</strong> butonunu kullanabilirsiniz.</div>` : "";
 
       container.innerHTML = `
         <div class="java-card no-print">
