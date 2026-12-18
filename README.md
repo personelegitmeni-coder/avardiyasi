@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -369,8 +370,6 @@
       white-space: nowrap;
       min-height: 36px;
     }
-    .action-btn.login-action { background: #16a34a; color: #ffffff; border-color: #15803d; }
-    .action-btn.login-action:hover { background: #15803d; }
     .action-btn.primary-action { background: var(--fire-red); color: #ffffff; border-color: var(--fire-red); }
     .action-btn.logout-action { background: #0f172a; color: #fbbf24; border-color: #0f172a; }
     .action-btn.logout-action:hover { background: #991b1b; color: #ffffff; border-color: #991b1b; }
@@ -677,7 +676,7 @@
     <div class="lock-box">
       <div class="lock-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
       <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Murat ORTAÇ İtfaiye Portal-A</h2>
-      <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">Sisteme giriş yapmak için T.C. Kimlik Numaranızı ve portal şifresini giriniz.</p>
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">Sisteme giriş yapmak için kayıtlı T.C. Kimlik Numaranızı ve portal şifresini giriniz.</p>
       <div class="java-field" style="margin-bottom: 12px; text-align: left;">
         <label class="java-label">T.C. Kimlik Numarası</label>
         <input type="text" id="portal-tc-input" class="java-input" maxlength="11" inputmode="numeric" placeholder="11 haneli T.C. Kimlik No" onkeypress="if(event.key==='Enter') checkPortalPassword()" />
@@ -689,9 +688,6 @@
       <button type="button" class="j-btn j-btn-red" style="width: 100%;" id="portal-login-btn" onclick="checkPortalPassword()">
         <i class="fa-solid fa-unlock-keyhole"></i> SİSTEME GİRİŞ YAP
       </button>
-      <button type="button" class="j-btn j-btn-light" style="width: 100%; margin-top: 8px;" onclick="closePortalLockScreen()">
-        <i class="fa-solid fa-xmark"></i> Vazgeç / Kısıtlı Görünüme Dön
-      </button>
       <p id="portal-lock-error" style="color: #dc2626; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none;"></p>
     </div>
   </div>
@@ -701,11 +697,11 @@
     <img id="lightbox-img" src="" alt="Duyuru Görseli" />
   </div>
 
-  <!-- SİLME / DÜZENLEME / PDF / EXCEL ŞİFRE MODALI -->
+  <!-- SİLME / DÜZENLEME / PDF / EXCEL / MAİL ŞİFRE MODALI -->
   <div id="pinModal" class="modal-backdrop">
     <div class="modal-box">
       <h3 id="pinModalTitle" style="font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Yetkili Şifresi</h3>
-      <p style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;">Düzenleme, silme veya PDF/Excel çıktı işlemi için şifreyi giriniz.</p>
+      <p style="font-size: 12.5px; color: #64748b; margin-bottom: 12px;">Düzenleme, silme, eğitim kaydı, mail gönderimi veya PDF/Excel çıktı işlemi için şifreyi giriniz.</p>
       <input type="password" id="pinInput" class="java-input" inputmode="numeric" style="text-align: center; letter-spacing: 3px; font-weight: 800; margin-bottom: 12px;" placeholder="••••••" onkeydown="if(event.key==='Enter') confirmPinModal()" />
       <div style="display: flex; gap: 8px; justify-content: center;">
         <button type="button" class="j-btn j-btn-red" onclick="confirmPinModal()">Onayla</button>
@@ -784,9 +780,6 @@
           </div>
         </div>
         <div class="top-actions" id="top-right-actions">
-          <button type="button" class="action-btn login-action" id="btn-top-login" onclick="openPortalLoginModal()" title="T.C. Kimlik Numarası ile Giriş Yap">
-            <i class="fa-solid fa-right-to-bracket"></i> <span>Giriş Yap</span>
-          </button>
           <button type="button" class="action-btn" onclick="syncAllFromSheet(true)" title="Google Sheet ile Senkronize Et">
             <i class="fa-solid fa-rotate"></i> <span>Senkronize</span>
           </button>
@@ -914,17 +907,12 @@
           </div>
         </div>
 
-        <!-- 4. ÖZLÜK BİLGİLERİM EKRANI -->
-        <div id="personnel-profile-view" class="view-panel">
-          <div class="panel-wrapper" style="max-width: 1050px;" id="personnel-profile-content"></div>
-        </div>
-
-        <!-- 5. DİNAMİK JAVA FORM & TABLO MODÜL EKRANI -->
+        <!-- 4. DİNAMİK JAVA FORM & TABLO MODÜL EKRANI -->
         <div id="module-workspace-view" class="view-panel">
           <div class="panel-wrapper" id="module-workspace-content"></div>
         </div>
 
-        <!-- 6. SİTE İÇİ ÖZEL SEKME EKRANI (IFRAME) -->
+        <!-- 5. SİTE İÇİ ÖZEL SEKME EKRANI (IFRAME) -->
         <div id="custom-tab-view" class="view-panel iframe-panel">
           <div class="custom-tab-shell">
             <div class="custom-tab-bar">
@@ -942,7 +930,7 @@
           </div>
         </div>
 
-        <!-- 7. ADMIN PANELİ -->
+        <!-- 6. ADMIN PANELİ -->
         <div id="admin-view" class="view-panel">
           <div class="panel-wrapper" style="max-width: 1220px;">
             <div id="admin-login-box" class="admin-card" style="max-width: 420px; margin: 20px auto;">
@@ -1147,23 +1135,22 @@
     ];
 
     const BUILTIN_TABS = [
-      "ANA EKRAN", "ÖZLÜK BİLGİLERİM", "DUYURULAR", "ACİL DURUM TELEFONLARI",
-      "FİRMALAR", "GÜNLÜK LOG", "HİDRANT", "YSC", "EĞİTİMLER", "SUNUMLAR", "EKİPMANLAR", "ARAÇ ARIZALARI"
+      "ANA EKRAN", "FİRMALAR", "GÜNLÜK LOG", "HİDRANT", "YSC", "EKİPMANLAR",
+      "EĞİTİMLER", "SUNUMLAR", "ARAÇ ARIZALARI", "DUYURULAR", "ACİL DURUM TELEFONLARI"
     ];
 
     const baseMenuItems = [
       { key: "ANA EKRAN", title: "ANA EKRAN", isHome: true, icon: "fa-fire-flame-curved" },
-      { key: "ÖZLÜK BİLGİLERİM", title: "ÖZLÜK BİLGİLERİM", isPersonnelProfile: true, icon: "fa-id-card", desc: "Kişisel özlük, beden, kan grubu ve iletişim bilgileriniz", accent: "#0f172a", soft: "#f1f5f9" },
-      { key: "DUYURULAR", title: "DUYURULAR", isAnnouncements: true, icon: "fa-bullhorn", desc: "Vardiya Amiri resmi duyuruları ve saha görselleri", accent: "#b91c1c", soft: "#fef2f2" },
-      { key: "ACİL DURUM TELEFONLARI", title: "ACİL DURUM TELEFONLARI", isEmergencyPhones: true, icon: "fa-phone-volume", desc: "AOSB ihbar, vardiya, jandarma, OSGB ve birim hatları", accent: "#dc2626", soft: "#fef2f2" },
       { key: "FİRMALAR", title: "FİRMALAR", moduleKey: "Firmalar", icon: "fa-building", desc: "Firma kayıtları, harita konum ve iletişim bilgileri", accent: "#dc2626", soft: "#fef2f2" },
       { key: "GÜNLÜK LOG", title: "GÜNLÜK LOG", moduleKey: "Gunluk_Log", icon: "fa-clipboard-list", desc: "Vardiya vukuat, çıkış/dönüş saatleri ve görev kayıtları", accent: "#ea580c", soft: "#fff7ed" },
       { key: "HİDRANT", title: "HİDRANT", moduleKey: "Hidrant", icon: "fa-faucet-drip", desc: "Hidrant basınç, marka, durum ve renkli harita pinleri", accent: "#0284c7", soft: "#f0f9ff" },
       { key: "YSC", title: "YSC", moduleKey: "YSC", icon: "fa-fire-extinguisher", desc: "Yangın söndürme tüpleri birim ve periyodik kontrolleri", accent: "#b91c1c", soft: "#fef2f2" },
+      { key: "EKİPMANLAR", title: "EKİPMANLAR", moduleKey: "Ekipmanlar", icon: "fa-toolbox", desc: "Araç dolap malzemeleri ve araçlar arası değişim takibi", accent: "#0f172a", soft: "#f1f5f9" },
       { key: "EĞİTİMLER", title: "EĞİTİMLER", moduleKey: "Egitimler", icon: "fa-graduation-cap", desc: "Eğitmen, katılan ve katılmayan personel eğitim kayıtları", accent: "#16a34a", soft: "#f0fdf4" },
       { key: "SUNUMLAR", title: "SUNUMLAR", moduleKey: "Sunumlar", icon: "fa-person-chalkboard", desc: "Eğitim sunumları ve bağlantı arşivi", accent: "#7c3aed", soft: "#f5f3ff" },
-      { key: "EKİPMANLAR", title: "EKİPMANLAR", moduleKey: "Ekipmanlar", icon: "fa-toolbox", desc: "Araç dolap malzemeleri ve araçlar arası değişim takibi", accent: "#0f172a", soft: "#f1f5f9" },
-      { key: "ARAÇ ARIZALARI", title: "ARAÇ ARIZALARI", moduleKey: "Arac_Arizalari", icon: "fa-truck-medical", desc: "Araç arıza, bakım/onarım süreci ve firma kayıtları", accent: "#d97706", soft: "#fffbeb" }
+      { key: "ARAÇ ARIZALARI", title: "ARAÇ ARIZALARI", moduleKey: "Arac_Arizalari", icon: "fa-truck-medical", desc: "Araç arıza, bakım/onarım süreci ve firma kayıtları", accent: "#d97706", soft: "#fffbeb" },
+      { key: "DUYURULAR", title: "DUYURULAR", isAnnouncements: true, icon: "fa-bullhorn", desc: "Vardiya Amiri resmi duyuruları ve saha görselleri", accent: "#b91c1c", soft: "#fef2f2" },
+      { key: "ACİL DURUM TELEFONLARI", title: "ACİL DURUM TELEFONLARI", isEmergencyPhones: true, icon: "fa-phone-volume", desc: "AOSB ihbar, vardiya, jandarma, OSGB ve birim hatları", accent: "#dc2626", soft: "#fef2f2" }
     ];
 
     let state = {
@@ -1214,6 +1201,7 @@
     let bannerCountdownInterval = null;
     let navigationHistory = [{ type: "tab", key: "ANA EKRAN" }];
     let isGoingBack = false;
+    let isBootstrapping = false;
 
     /* HİDRANT HARİTA DURUMU */
     let hydrantMapInstance = null;
@@ -1374,47 +1362,8 @@
       return (state.vehicles || []).filter(v => (v.durum || "AKTIF").toUpperCase() === "AKTIF").map(v => v.plaka).filter(Boolean);
     }
 
-    /* T.C. KİMLİK NO KAYITLI KULLANICI KONTROLÜ */
-    function isRegisteredTcUser() {
-      if (isAdminAuthenticated || currentSessionUser.role === "ADMIN") return true;
-      const tcClean = String(currentSessionUser.tc || "").replace(/\D/g, "").trim();
-      if (tcClean.length !== 11) return false;
-      return (state.personnel || []).some(p =>
-        String(p.tc || "").replace(/\D/g, "").trim() === tcClean &&
-        String(p.durum || "AKTIF").toUpperCase() === "AKTIF"
-      );
-    }
-
-    function isRestrictedGuestUser() {
-      return !isRegisteredTcUser();
-    }
-
-    function updateTopLoginButtonVisibility() {
-      const loginBtn = document.getElementById("btn-top-login");
-      if (!loginBtn) return;
-      loginBtn.style.display = isRegisteredTcUser() ? "none" : "inline-flex";
-    }
-
-    function getRestrictedAllowedTabKeys() {
-      return ["FİRMALAR", "ACİL DURUM TELEFONLARI", "HİDRANT"];
-    }
-
-    function getDefaultLandingTabKey() {
-      return isRestrictedGuestUser() ? "FİRMALAR" : "ANA EKRAN";
-    }
-
     function canUserAccessTab(tabKey, title) {
       if (isAdminAuthenticated || currentSessionUser.role === "ADMIN") return true;
-      if (isRestrictedGuestUser()) {
-        const upperKey = String(tabKey || "").toUpperCase();
-        const upperTitle = String(title || "").toUpperCase();
-        return (
-          getRestrictedAllowedTabKeys().includes(upperKey) ||
-          upperTitle.includes("FİRMA") ||
-          upperTitle.includes("ACİL DURUM TELEFON") ||
-          upperTitle.includes("HİDRANT")
-        );
-      }
       const allowed = currentSessionUser.allowedTabs || ["ALL"];
       if (!allowed || allowed.length === 0 || allowed.includes("ALL")) return true;
       return allowed.includes(tabKey) || (title && allowed.includes(title));
@@ -1450,32 +1399,31 @@
       if (Array.isArray(data.logs)) state.logs = data.logs;
       if (Array.isArray(data.announcements)) state.announcements = data.announcements;
       if (data.modules && typeof data.modules === "object") state.modules = Object.assign({}, state.modules, data.modules);
-      updateTopLoginButtonVisibility();
       renderMenu();
       renderHomeCards();
       renderAnnouncementsFeed();
-      renderPersonnelProfileView();
       if (isAdminAuthenticated) renderAdminPanel();
-      if (activeModuleKey) renderModuleWorkspace(activeModuleKey);
-      const curKey = document.getElementById("current-page-title")?.getAttribute("data-active-key") || "ANA EKRAN";
-      if (!canUserAccessTab(curKey, document.getElementById("current-page-title")?.innerText || "")) {
-        openTabByKey(getDefaultLandingTabKey(), true);
-      }
+      if (activeModuleKey && editingRecordRowIndex === null) renderModuleWorkspace(activeModuleKey);
     }
 
     async function syncAllFromSheet(showBannerIfNew) {
       const lbl = document.getElementById("sync-status-label");
       if (!hasBackend()) {
         if (lbl) lbl.innerText = "Yerel Mod • Google Sheet URL Bağlı";
-        updateTopLoginButtonVisibility();
-        renderMenu(); renderHomeCards(); renderAnnouncementsFeed(); renderPersonnelProfileView();
+        renderMenu(); renderHomeCards(); renderAnnouncementsFeed();
         return;
       }
+      if (isBootstrapping) return;
+      isBootstrapping = true;
       try {
         if (lbl) lbl.innerText = "Google Sheet Senkronize Ediliyor...";
         const data = await apiGet({ action: "bootstrap", tc: currentSessionUser.tc || "", role: isAdminAuthenticated ? "ADMIN" : (currentSessionUser.role || "USER") });
         if (data && data.ok) {
+          const activeKey = document.getElementById("current-page-title")?.getAttribute("data-active-key");
           applyServerData(data);
+          if (activeKey && activeKey !== "ANA EKRAN" && activeKey !== "ADMIN") {
+            openTabByKey(activeKey, true);
+          }
           if (lbl) lbl.innerText = `Google Sheet Senkronize (${formatTimeTR(new Date())})`;
           if (state.announcements.length > 0) {
             const latest = state.announcements[0];
@@ -1488,6 +1436,8 @@
         }
       } catch (e) {
         if (lbl) lbl.innerText = "Bağlantı Bekleniyor";
+      } finally {
+        isBootstrapping = false;
       }
     }
 
@@ -1502,12 +1452,10 @@
         if (savedRole === "ADMIN" && savedTc === ADMIN_TC) isAdminAuthenticated = true;
       }
 
-      updateTopLoginButtonVisibility();
       renderMenu();
       renderHomeCards();
       renderAdminNewPersonnelTabs();
-      renderPersonnelProfileView();
-      openTabByKey(getDefaultLandingTabKey(), true);
+      openTabByKey("ANA EKRAN", true);
       await syncAllFromSheet(false);
       await checkInitialLockScreen();
     };
@@ -1584,8 +1532,7 @@
 
     function openTabByKey(key, skipHistory = false) {
       const allItems = getAllMenuItems();
-      const targetKey = (!canUserAccessTab(key, key)) ? getDefaultLandingTabKey() : key;
-      const item = allItems.find(m => m.key === targetKey) || allItems.find(m => canUserAccessTab(m.key, m.title)) || allItems[0];
+      const item = allItems.find(m => m.key === key) || allItems[0];
       if (!canUserAccessTab(item.key, item.title)) {
         alert("Bu sekmeye erişim yetkiniz bulunmamaktadır.");
         return;
@@ -1605,10 +1552,6 @@
       if (item.isHome) {
         activeModuleKey = null; activeCustomTabObj = null;
         document.getElementById("home-dashboard").style.display = "block";
-      } else if (item.isPersonnelProfile) {
-        activeModuleKey = null; activeCustomTabObj = null;
-        document.getElementById("personnel-profile-view").style.display = "block";
-        renderPersonnelProfileView();
       } else if (item.isAnnouncements) {
         activeModuleKey = null; activeCustomTabObj = null;
         document.getElementById("announcements-view").style.display = "block";
@@ -1630,7 +1573,6 @@
         activeHydrantStatusFilter = "ALL";
         document.getElementById("module-workspace-view").style.display = "block";
         renderModuleWorkspace(item.moduleKey);
-        if (item.moduleKey === "YSC") fetchHydrantLocationToInput("jf_KONUM", null, true);
       }
     }
 
@@ -1670,7 +1612,7 @@
         } finally { isGoingBack = false; }
         return;
       }
-      openTabByKey(getDefaultLandingTabKey());
+      openTabByKey("ANA EKRAN");
     }
 
     function handleMenuToggle() {
@@ -1687,23 +1629,6 @@
       }
     }
 
-    function openPortalLoginModal() {
-      const tcEl = document.getElementById("portal-tc-input");
-      const passEl = document.getElementById("portal-pass-input");
-      const errEl = document.getElementById("portal-lock-error");
-      if (tcEl) tcEl.value = "";
-      if (passEl) passEl.value = "";
-      if (errEl) errEl.style.display = "none";
-      document.getElementById("portal-lock-screen").style.display = "flex";
-      setTimeout(() => { if (tcEl) tcEl.focus(); }, 60);
-    }
-
-    function closePortalLockScreen() {
-      const errEl = document.getElementById("portal-lock-error");
-      if (errEl) errEl.style.display = "none";
-      document.getElementById("portal-lock-screen").style.display = "none";
-    }
-
     /* ÜST ÇIKIŞ BUTONU -> ŞİFRE GİRİŞ EKRANINI AÇAR */
     function logoutPortal() {
       isAdminAuthenticated = false;
@@ -1713,11 +1638,6 @@
       sessionStorage.removeItem("portal_session_name");
       sessionStorage.removeItem("portal_session_role");
       sessionStorage.removeItem("portal_session_tabs");
-      updateTopLoginButtonVisibility();
-      renderMenu();
-      renderHomeCards();
-      renderPersonnelProfileView();
-      openTabByKey(getDefaultLandingTabKey(), true);
       const tcEl = document.getElementById("portal-tc-input");
       const passEl = document.getElementById("portal-pass-input");
       const errEl = document.getElementById("portal-lock-error");
@@ -1725,38 +1645,6 @@
       if (passEl) passEl.value = "";
       if (errEl) errEl.style.display = "none";
       document.getElementById("portal-lock-screen").style.display = "flex";
-    }
-
-    /* KULLANICI ÖZLÜK BİLGİLERİ */
-    function getCurrentUserProfileRecord() {
-      if (!currentSessionUser.tc) return null;
-      return (state.personnel || []).find(p => String(p.tc || "").replace(/\D/g, "") === String(currentSessionUser.tc).replace(/\D/g, "")) || null;
-    }
-
-    function renderPersonnelProfileView() {
-      const wrap = document.getElementById("personnel-profile-content");
-      if (!wrap) return;
-      if (!currentSessionUser.tc) {
-        wrap.innerHTML = `<div class="java-card"><div class="java-card-header"><div class="java-card-title"><i class="fa-solid fa-id-card"></i> ÖZLÜK BİLGİLERİM</div></div><p style="font-size:13.5px;color:#334155;margin-bottom:12px;">Özlük bilgilerinizi görüntülemek için T.C. Kimlik Numaranız ile giriş yapmalısınız.</p><button type="button" class="j-btn j-btn-red" onclick="openPortalLoginModal()"><i class="fa-solid fa-right-to-bracket"></i> T.C. ile Giriş Yap</button></div>`;
-        return;
-      }
-      const rec = getCurrentUserProfileRecord();
-      if (!rec) {
-        wrap.innerHTML = `<div class="java-card"><div class="java-card-header"><div class="java-card-title"><i class="fa-solid fa-id-card"></i> ÖZLÜK BİLGİLERİM</div></div><p style="font-size:13px;color:#64748b;">T.C. Kimlik No (<strong>${escapeHtml(currentSessionUser.tc)}</strong>) için özlük kaydı bulunamadı.</p><div class="btn-row-java"><button type="button" class="j-btn j-btn-blue" onclick="syncAllFromSheet(false)"><i class="fa-solid fa-rotate"></i> Bilgileri Getir</button></div></div>`;
-        return;
-      }
-      const items = [
-        { label: "TC KİMLİK NO", val: rec.tc }, { label: "ADI SOYADI", val: rec.adSoyad },
-        { label: "TELEFONU", val: rec.telefonu }, { label: "KAN GRUBU", val: rec.kanGrubu },
-        { label: "ADRESİ", val: rec.adresi }, { label: "YAKINI AD SOYAD", val: rec.yakiniAdSoyad },
-        { label: "YAKINI TELEFON", val: rec.yakiniTelefon }, { label: "NOMEX BEDEN ÖLÇÜSÜ", val: rec.nomexBeden },
-        { label: "NOMEX BOT NUMARASI", val: rec.nomexBot }, { label: "PANTOLON BEDENİ", val: rec.pantolonBedeni },
-        { label: "MONT BEDENİ", val: rec.montBedeni }, { label: "TİŞÖRT BEDENİ", val: rec.tisortBedeni },
-        { label: "İLK YARDIMCI KART GEÇERLLİLİK TARİHİ", val: rec.ilkYardimTarihi },
-        { label: "GÖREVİ", val: rec.gorevi }, { label: "EN SON MEZUN OLDUĞU OKUL", val: rec.mezunOkul },
-        { label: "AÇIKLAMA", val: rec.aciklama }
-      ];
-      wrap.innerHTML = `<div class="java-card"><div class="java-card-header"><div class="java-card-title"><i class="fa-solid fa-id-card"></i> ÖZLÜK BİLGİLERİM • ${escapeHtml(rec.adSoyad || currentSessionUser.name)}</div><span class="badge-aktif">KİŞİSEL ÖZLÜK KAYDI</span></div><div class="ozluk-grid">${items.map(it => `<div class="ozluk-item"><small>${escapeHtml(it.label)}</small><strong>${escapeHtml(it.val || "-")}</strong></div>`).join("")}</div></div>`;
     }
 
     async function checkInitialLockScreen() {
@@ -1771,62 +1659,61 @@
       sessionStorage.setItem("portal_session_name", userObj.name || "");
       sessionStorage.setItem("portal_session_role", userObj.role || "USER");
       sessionStorage.setItem("portal_session_tabs", JSON.stringify(userObj.allowedTabs || ["ALL"]));
-      updateTopLoginButtonVisibility();
     }
 
     async function checkPortalPassword() {
       const tc = document.getElementById("portal-tc-input").value.replace(/\D/g, "").trim();
       const pass = document.getElementById("portal-pass-input").value.trim();
       const errEl = document.getElementById("portal-lock-error");
+      const loginBtn = document.getElementById("portal-login-btn");
+      if (tc.length !== 11) { errEl.innerText = "Lütfen 11 haneli T.C. Kimlik Numaranızı giriniz!"; errEl.style.display = "block"; return; }
       if (!pass) { errEl.innerText = "Lütfen portal giriş şifresini giriniz!"; errEl.style.display = "block"; return; }
 
-      if (tc === (state.settings.adminTc || ADMIN_TC) && pass === (state.settings.adminPass || ADMIN_PASS)) {
-        persistSessionUser({ tc: ADMIN_TC, name: "Murat ORTAÇ", role: "ADMIN", allowedTabs: ["ALL"] });
-        isAdminAuthenticated = true;
-        document.getElementById("portal-lock-screen").style.display = "none";
-        errEl.style.display = "none";
-        await syncAllFromSheet(false);
-        openTabByKey("ANA EKRAN", true);
-        return;
-      }
-
-      if (pass !== (state.settings.sharedPassword || "12345")) {
-        errEl.innerText = "Portal giriş şifresi hatalı!";
-        errEl.style.display = "block";
-        return;
-      }
-
-      const person = tc.length === 11 ? (state.personnel || []).find(p => String(p.tc || "").replace(/\D/g, "") === tc) : null;
-      if (person && String(person.durum || "AKTIF").toUpperCase() !== "AKTIF") {
-        errEl.innerText = "Kullanıcı durumu PASİF!";
-        errEl.style.display = "block";
-        return;
-      }
-
-      if (person) {
-        persistSessionUser({ tc: person.tc, name: person.adSoyad, role: "PERSONEL", allowedTabs: person.allowedTabs || ["ALL"] });
-        if (hasBackend()) {
-          try { await apiPost({ action: "login", tc: person.tc, password: pass, device: navigator.platform || "Mobil/Web" }); } catch (e) {}
+      if (loginBtn) loginBtn.disabled = true;
+      try {
+        if (tc === (state.settings.adminTc || ADMIN_TC) && pass === (state.settings.adminPass || ADMIN_PASS)) {
+          persistSessionUser({ tc: ADMIN_TC, name: "Murat ORTAÇ", role: "ADMIN", allowedTabs: ["ALL"] });
+          isAdminAuthenticated = true;
+          document.getElementById("portal-lock-screen").style.display = "none";
+          errEl.style.display = "none";
+          await syncAllFromSheet(false);
+          openTabByKey("ANA EKRAN", true);
+          return;
         }
+
+        if (hasBackend()) {
+          try {
+            const res = await apiPost({ action: "login", tc: tc, password: pass, device: navigator.platform || "Mobil/Web" });
+            if (res && res.ok && res.allowed) {
+              persistSessionUser(res.user || { tc: tc, name: tc, role: "PERSONEL", allowedTabs: ["ALL"] });
+              document.getElementById("portal-lock-screen").style.display = "none";
+              errEl.style.display = "none";
+              await syncAllFromSheet(false);
+              openTabByKey("ANA EKRAN", true);
+            } else {
+              errEl.innerText = (res && res.message) ? res.message : "Giriş reddedildi!";
+              errEl.style.display = "block";
+            }
+            return;
+          } catch (e) {}
+        }
+
+        if (pass !== (state.settings.sharedPassword || "12345")) { errEl.innerText = "Portal giriş şifresi hatalı!"; errEl.style.display = "block"; return; }
+        const person = state.personnel.find(p => p.tc && p.tc === tc);
+        if (!person) { errEl.innerText = "Bu T.C. Kimlik Numarası tanımlı değil!"; errEl.style.display = "block"; return; }
+        if (person.durum !== "AKTIF") { errEl.innerText = "Kullanıcı durumu PASİF!"; errEl.style.display = "block"; return; }
+
+        persistSessionUser({ tc: person.tc, name: person.adSoyad, role: "PERSONEL", allowedTabs: person.allowedTabs || ["ALL"] });
         document.getElementById("portal-lock-screen").style.display = "none";
         errEl.style.display = "none";
-        renderMenu(); renderHomeCards(); renderPersonnelProfileView();
-        openTabByKey("ÖZLÜK BİLGİLERİM");
-        return;
+        renderMenu(); renderHomeCards();
+        openTabByKey("ANA EKRAN", true);
+      } finally {
+        if (loginBtn) loginBtn.disabled = false;
       }
-
-      persistSessionUser({ tc: "", name: "Kısıtlı Kullanıcı", role: "GUEST_RESTRICTED", allowedTabs: getRestrictedAllowedTabKeys() });
-      document.getElementById("portal-lock-screen").style.display = "none";
-      errEl.style.display = "none";
-      renderMenu(); renderHomeCards(); renderPersonnelProfileView();
-      openTabByKey("FİRMALAR", true);
     }
 
     function requestProtectedAction(title, callback) {
-      if (isRestrictedGuestUser()) {
-        alert("T.C. Kimlik Numarası kayıtlı olmayan kullanıcılar ekleme, düzenleme veya silme işlemi yapamaz.");
-        return;
-      }
       pendingPinCallback = callback;
       document.getElementById("pinModalTitle").innerText = title || "Yetkili Şifresi";
       const inp = document.getElementById("pinInput");
@@ -1896,7 +1783,6 @@
       });
     }
     function showTopAnnouncementBanner(ann) {
-      if (isRestrictedGuestUser()) return;
       const banner = document.getElementById("top-announcement-banner");
       const textEl = document.getElementById("banner-announcement-text");
       const countEl = document.getElementById("banner-countdown");
@@ -1958,7 +1844,7 @@
       document.getElementById("btn-set-active").classList.toggle("selected", locked);
       document.getElementById("btn-set-passive").classList.toggle("selected", !locked);
       const stText = document.getElementById("lock-status-text");
-      stText.innerText = locked ? "Mevcut Durum: AKTİF (Yalnızca Yetkili T.C. + Ortak Şifre)" : "Mevcut Durum: PASİF (T.C. kayıtlı olmayanlar yalnızca Firmalar, Acil Durum Telefonları ve Hidrant sekmelerini kısıtlı görür)";
+      stText.innerText = locked ? "Mevcut Durum: AKTİF (Yalnızca Yetkili T.C. + Ortak Şifre)" : "Mevcut Durum: PASİF (Herkese Açık)";
       stText.style.color = locked ? "#15803d" : "#b91c1c";
       document.getElementById("site-password-setting").value = state.settings.sharedPassword || "12345";
       document.getElementById("action-pin-setting").value = state.settings.actionPin || "394393";
@@ -2007,7 +1893,7 @@
       requestProtectedAction("Özel Sekme Silme Şifresi", async () => {
         if (hasBackend()) { const res = await apiPost({ action: "deleteCustomTab", id }); if (res && res.ok) applyServerData(res); }
         else { state.customTabs = state.customTabs.filter(c => String(c.id) !== String(id)); renderMenu(); renderHomeCards(); renderAdminCustomTabsTable(); }
-        if (activeCustomTabObj && String(activeCustomTabObj.id) === String(id)) openTabByKey(getDefaultLandingTabKey());
+        if (activeCustomTabObj && String(activeCustomTabObj.id) === String(id)) openTabByKey("ANA EKRAN");
       });
     }
     function renderAdminCustomTabsTable() {
@@ -2056,7 +1942,7 @@
       if (hasBackend()) { const res = await apiPost(Object.assign({ action: "addPersonnel" }, payload)); if (res && res.ok) applyServerData(res); }
       else { state.personnel.push({ _rowIndex: state.personnel.length + 2, tc, adSoyad, telefonu: payload["TELEFONU"], kanGrubu: payload["KAN GRUBU"], adresi: payload["ADRESİ"], yakiniAdSoyad: payload["YAKINI AD SOYAD"], yakiniTelefon: payload["YAKINI TELEFON"], nomexBeden: payload["NOMEX BEDEN ÖLÇÜSÜ"], nomexBot: payload["NOMEX BOT NUMARASI"], pantolonBedeni: payload["PANTOLON BEDENİ"], montBedeni: payload["MONT BEDENİ"], tisortBedeni: payload["TİŞÖRT BEDENİ"], ilkYardimTarihi: payload["İLK YARDIMCI KART GEÇERLLİLİK TARİHİ"], gorevi: payload["GÖREVİ"], mezunOkul: payload["EN SON MEZUN OLDUĞU OKUL"], aciklama: payload["AÇIKLAMA"], durum: payload.durum, allowedTabs: allowedTabs.length ? allowedTabs : ["ALL"], eklenmeTarihi: formatDateTR(new Date()) }); renderAdminPersonnelTable(); }
       ["new-pers-tc", "new-pers-name", "new-pers-tel", "new-pers-kan", "new-pers-adres", "new-pers-yakini-ad", "new-pers-yakini-tel", "new-pers-nomex", "new-pers-bot", "new-pers-pantolon", "new-pers-mont", "new-pers-tisort", "new-pers-ilkyardim", "new-pers-role", "new-pers-okul", "new-pers-aciklama"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-      if (activeModuleKey) renderModuleWorkspace(activeModuleKey); renderPersonnelProfileView(); showAdminSavedMsg();
+      if (activeModuleKey) renderModuleWorkspace(activeModuleKey); showAdminSavedMsg();
     }
     function openEditPersonModal(rowIndex) {
       const p = (state.personnel || []).find(item => Number(item._rowIndex) === Number(rowIndex)); if (!p) return;
@@ -2074,7 +1960,7 @@
       requestProtectedAction("Personel Özlük Düzenleme Şifresi", async () => {
         if (hasBackend()) { const res = await apiPost(Object.assign({ action: "updatePersonnel", rowIndex, durum: p.durum || "AKTIF", allowedTabs: p.allowedTabs || ["ALL"] }, updatedPayload)); if (res && res.ok) applyServerData(res); }
         else { Object.assign(p, { tc: updatedPayload["TC KİMLİK NO"], adSoyad: updatedPayload["ADI SOYADI"], telefonu: updatedPayload["TELEFONU"], kanGrubu: updatedPayload["KAN GRUBU"], adresi: updatedPayload["ADRESİ"], yakiniAdSoyad: updatedPayload["YAKINI AD SOYAD"], yakiniTelefon: updatedPayload["YAKINI TELEFON"], nomexBeden: updatedPayload["NOMEX BEDEN ÖLÇÜSÜ"], nomexBot: updatedPayload["NOMEX BOT NUMARASI"], pantolonBedeni: updatedPayload["PANTOLON BEDENİ"], montBedeni: updatedPayload["MONT BEDENİ"], tisortBedeni: updatedPayload["TİŞÖRT BEDENİ"], ilkYardimTarihi: updatedPayload["İLK YARDIMCI KART GEÇERLLİLİK TARİHİ"], gorevi: updatedPayload["GÖREVİ"], mezunOkul: updatedPayload["EN SON MEZUN OLDUĞU OKUL"], aciklama: updatedPayload["AÇIKLAMA"] }); renderAdminPersonnelTable(); }
-        closeEditPersonModal(); renderPersonnelProfileView(); showAdminSavedMsg();
+        closeEditPersonModal(); showAdminSavedMsg();
       });
     }
     function openPermModal(rowIndex) {
@@ -2219,7 +2105,7 @@
       },
       YSC: {
         title: "YSC TÜP KONTROL FORMU & LİSTESİ (JAVA FORM)", prefix: "YSC", filterCol: "BİRİM", filterLabel: "Tüm Birimler",
-        columns: ["SIRA NO", "BİRİM", "BİRİM İÇİ KONUMU", "TÜR", "KG", "DURUM", "SON KONTROL TARİHİ", "TARİH", "SAAT", "KONUM", "PERSONEL", "AÇIKLAMA"],
+        columns: ["SIRA NO", "BİRİM", "BİRİM İÇİ KONUMU", "TÜR", "KG", "DURUM", "SON KONTROL TARİHİ", "TARİH", "SAAT", "PERSONEL", "AÇIKLAMA"],
         fields: [
           { id: "SIRA NO", label: "SIRA NO (OTOMATİK)", type: "readonly" },
           { id: "BİRİM", label: "BİRİM", type: "select", options: ["GENEL DEPO", "İDARİ BİNA", "İTFAİYE ARAÇLARI", "TİCARET MERKEZİ", "CAMİLER", "KAMU KAMPÜSÜ", "BETON SANTRALİ", "TEMİZ SU", "DOĞALGAZ", "ATIK SU", "ADM", "DM", "YADM"], required: true },
@@ -2228,7 +2114,6 @@
           { id: "KG", label: "KG", type: "select", options: ["1", "2", "4", "5", "6", "9", "10", "12", "25", "30", "50"], required: true },
           { id: "DURUM", label: "DURUM", type: "select", options: ["SAĞLAM", "ARIZALI", "BAKIM GEREKLİ"], required: true },
           { id: "SON KONTROL TARİHİ", label: "SON KONTROL TARİHİ", type: "date", required: true },
-          { id: "KONUM", label: "KONUM (ENLEM, BOYLAM)", type: "location", placeholder: "Otomatik veya konum çek..." },
           { id: "PERSONEL", label: "KONTROL EDEN PERSONEL", type: "checkboxes", source: "personnel", span2: true },
           { id: "TARİH", label: "KAYIT TARİHİ", type: "date" },
           { id: "SAAT", label: "KAYIT SAATİ", type: "time" },
@@ -2329,24 +2214,22 @@
       const nextNo = getNextSequenceNo(moduleKey, cfg.prefix);
       const todayIso = toIsoDateInput(formatDateTR(new Date()));
       const nowTime = formatTimeTR(new Date());
-      const guestRestricted = isRestrictedGuestUser();
 
       const formFieldsHtml = cfg.fields.map(f => {
         const safeId = `jf_${f.id.replace(/[^a-zA-Z0-9]/g, "_")}`;
         const spanClass = f.span2 ? "java-field span-2" : "java-field";
         const reqAttr = f.required ? "required" : "";
         const phAttr = f.placeholder ? `placeholder="${escapeHtml(f.placeholder)}"` : "";
-        const disAttr = guestRestricted ? "disabled" : "";
 
-        if (f.type === "location") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><div class="java-input-group"><input type="text" id="${safeId}" class="java-input" ${phAttr} ${reqAttr} ${disAttr} /><button type="button" class="j-btn j-btn-blue" ${disAttr} onclick="fetchHydrantLocationToInput('${safeId}', this, false)"><i class="fa-solid fa-location-crosshairs"></i> Konum Çek</button></div></div>`;
+        if (f.type === "location") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><div class="java-input-group"><input type="text" id="${safeId}" class="java-input" ${phAttr} ${reqAttr} /><button type="button" class="j-btn j-btn-blue" onclick="fetchHydrantLocationToInput('${safeId}', this, false)"><i class="fa-solid fa-location-crosshairs"></i> Konum Çek</button></div></div>`;
         if (f.type === "readonly") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="text" id="${safeId}" class="java-input" value="${escapeHtml(nextNo)}" readonly /></div>`;
-        if (f.type === "date") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="date" id="${safeId}" class="java-input" value="${f.allowEmpty ? "" : todayIso}" ${reqAttr} ${disAttr} /></div>`;
-        if (f.type === "time") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="time" id="${safeId}" class="java-input" value="${nowTime}" ${reqAttr} ${disAttr} /></div>`;
-        if (f.type === "number") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="number" id="${safeId}" class="java-input" value="1" min="0" ${reqAttr} ${disAttr} /></div>`;
-        if (f.type === "textarea") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><textarea id="${safeId}" class="java-textarea" ${phAttr} ${reqAttr} ${disAttr}></textarea></div>`;
-        if (f.type === "select") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><select id="${safeId}" class="java-select" ${reqAttr} ${disAttr}><option value="">SEÇİNİZ...</option>${getFieldOptions(f).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}</select></div>`;
-        if (f.type === "checkboxes") return `<div class="${spanClass}"><label class="java-label">${escapeHtml(f.label)} (Çoklu Seçim)</label><div class="checkbox-grid" id="${safeId}_box">${getFieldOptions(f).map(o => `<label class="chk-item"><input type="checkbox" class="${safeId}_chk" value="${escapeHtml(o)}" ${disAttr} /><span>${escapeHtml(o)}</span></label>`).join("")}</div></div>`;
-        return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="text" id="${safeId}" class="java-input" ${phAttr} ${reqAttr} ${disAttr} /></div>`;
+        if (f.type === "date") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="date" id="${safeId}" class="java-input" value="${f.allowEmpty ? "" : todayIso}" ${reqAttr} /></div>`;
+        if (f.type === "time") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="time" id="${safeId}" class="java-input" value="${nowTime}" ${reqAttr} /></div>`;
+        if (f.type === "number") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="number" id="${safeId}" class="java-input" value="1" min="0" ${reqAttr} /></div>`;
+        if (f.type === "textarea") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><textarea id="${safeId}" class="java-textarea" ${phAttr} ${reqAttr}></textarea></div>`;
+        if (f.type === "select") return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><select id="${safeId}" class="java-select" ${reqAttr}><option value="">SEÇİNİZ...</option>${getFieldOptions(f).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}</select></div>`;
+        if (f.type === "checkboxes") return `<div class="${spanClass}"><label class="java-label">${escapeHtml(f.label)} (Çoklu Seçim)</label><div class="checkbox-grid" id="${safeId}_box">${getFieldOptions(f).map(o => `<label class="chk-item"><input type="checkbox" class="${safeId}_chk" value="${escapeHtml(o)}" /><span>${escapeHtml(o)}</span></label>`).join("")}</div></div>`;
+        return `<div class="${spanClass}"><label class="java-label" for="${safeId}">${escapeHtml(f.label)}</label><input type="text" id="${safeId}" class="java-input" ${phAttr} ${reqAttr} /></div>`;
       }).join("");
 
       const hydrantMapCardHtml = moduleKey === "Hidrant" ? `
@@ -2410,19 +2293,20 @@
         </div>
       ` : "";
 
-      const guestNoticeHtml = guestRestricted ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;"><i class="fa-solid fa-lock"></i> T.C. Kimlik Numarası kayıtlı olmadığı için bu hesap kısıtlıdır: ekleme, düzenleme ve silme işlemleri kapalıdır. Kayıtlı T.C. ile giriş yapmak için üstteki <strong>Giriş Yap</strong> butonunu kullanabilirsiniz.</div>` : "";
+      const faultMailBtnHtml = moduleKey === "Arac_Arizalari" ? `
+        <button type="button" class="j-btn j-btn-blue j-btn-sm" onclick="exportModuleEmail('${moduleKey}')"><i class="fa-solid fa-envelope"></i> Mail Gönder</button>
+      ` : "";
 
       container.innerHTML = `
         <div class="java-card no-print">
           <div class="java-card-header">
             <div class="java-card-title" id="javaFormTitle"><i class="fa-solid fa-file-pen"></i> ${escapeHtml(cfg.title)}</div>
-            <span class="${guestRestricted ? "badge-pasif" : "badge-aktif"}">${guestRestricted ? "KISITLI GÖRÜNÜM • Kayıt: " + records.length : "Kayıt: " + records.length}</span>
+            <span class="badge-aktif">Kayıt: ${records.length}</span>
           </div>
-          ${guestNoticeHtml}
           <form id="javaModuleForm" onsubmit="handleModuleSubmit(event, '${moduleKey}')">
             <div class="java-form-grid">${formFieldsHtml}</div>
             <div class="btn-row-java">
-              <button type="submit" class="j-btn j-btn-red" id="javaSubmitBtn" ${guestRestricted ? "disabled style='opacity:0.55;cursor:not-allowed;'" : ""}><i class="fa-solid fa-floppy-disk"></i> Kaydet</button>
+              <button type="submit" class="j-btn j-btn-red" id="javaSubmitBtn"><i class="fa-solid fa-floppy-disk"></i> Kaydet</button>
               <button type="button" class="j-btn j-btn-light" id="javaCancelBtn" style="display:none;" onclick="cancelModuleEdit('${moduleKey}')">Vazgeç</button>
             </div>
           </form>
@@ -2437,6 +2321,7 @@
               ${equipmentTotalsBtnHtml}
               <button type="button" class="j-btn j-btn-dark j-btn-sm" onclick="exportModulePDF('${moduleKey}')"><i class="fa-solid fa-file-pdf"></i> A4 PDF Çıktı</button>
               <button type="button" class="j-btn j-btn-green j-btn-sm" onclick="exportModuleExcel('${moduleKey}')"><i class="fa-solid fa-file-excel"></i> Excel İndir</button>
+              ${faultMailBtnHtml}
             </div>
           </div>
 
@@ -2652,14 +2537,14 @@
 
     async function handleModuleSubmit(ev, moduleKey) {
       ev.preventDefault();
-      if (isRestrictedGuestUser()) {
-        alert("T.C. Kimlik Numarası kayıtlı olmayan kullanıcılar ekleme, düzenleme veya silme işlemi yapamaz.");
-        return;
-      }
       const payload = collectModuleFormData(moduleKey);
       if (editingRecordRowIndex !== null) {
         const targetRow = editingRecordRowIndex;
         requestProtectedAction("Kaydı Düzenleme Şifresi", async () => { await commitModuleRecord("updateRecord", moduleKey, payload, targetRow); editingRecordRowIndex = null; renderModuleWorkspace(moduleKey); });
+        return;
+      }
+      if (moduleKey === "Egitimler") {
+        requestProtectedAction("Eğitim Kaydı Şifresi", async () => { await commitModuleRecord("addRecord", moduleKey, payload, null); renderModuleWorkspace(moduleKey); });
         return;
       }
       await commitModuleRecord("addRecord", moduleKey, payload, null);
@@ -2667,7 +2552,6 @@
     }
 
     async function commitModuleRecord(action, moduleKey, payload, rowIndex) {
-      if (isRestrictedGuestUser()) return;
       if (hasBackend()) {
         const res = await apiPost({ action, sheet: moduleKey, rowIndex, data: payload });
         if (res && res.ok) { applyServerData(res); return; }
@@ -2679,10 +2563,6 @@
     }
 
     function startModuleRecordEdit(moduleKey, rowIndex) {
-      if (isRestrictedGuestUser()) {
-        alert("T.C. Kimlik Numarası kayıtlı olmayan kullanıcılar düzenleme işlemi yapamaz.");
-        return;
-      }
       const cfg = MODULE_CONFIGS[moduleKey];
       const rec = (state.modules[moduleKey] || []).find(r => Number(r._rowIndex) === Number(rowIndex));
       if (!cfg || !rec) return;
@@ -2702,10 +2582,6 @@
     }
     function cancelModuleEdit(moduleKey) { editingRecordRowIndex = null; renderModuleWorkspace(moduleKey); }
     function deleteModuleRecord(moduleKey, rowIndex) {
-      if (isRestrictedGuestUser()) {
-        alert("T.C. Kimlik Numarası kayıtlı olmayan kullanıcılar silme işlemi yapamaz.");
-        return;
-      }
       requestProtectedAction("Kaydı Silme Şifresi", async () => { await commitModuleRecord("deleteRecord", moduleKey, {}, Number(rowIndex)); renderModuleWorkspace(moduleKey); });
     }
 
@@ -2734,7 +2610,6 @@
       const countEl = document.getElementById("modFilteredCount");
       if (!cfg || !tbody) return;
       const filtered = getFilteredModuleRecords(moduleKey);
-      const guestRestricted = isRestrictedGuestUser();
       if (countEl) countEl.innerText = filtered.length;
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="${cfg.columns.length + 1}" style="text-align:center;color:#64748b;padding:16px;">Henüz kayıt bulunmuyor.</td></tr>`;
@@ -2759,10 +2634,7 @@
           return `<td>${escapeHtml(displayVal)}</td>`;
         }).join("");
 
-        const mapBtnHtml = (moduleKey === "Hidrant" && coords) ? `<button type="button" class="j-btn j-btn-amber j-btn-sm" onclick="focusHydrantPinOnMap(${r._rowIndex})" title="Haritada Göster"><i class="fa-solid fa-location-dot"></i></button>` : "";
-        const editDelHtml = guestRestricted ? `<span style="font-size:11px;color:#94a3b8;font-weight:700;">Kısıtlı</span>` : `<button type="button" class="j-btn j-btn-blue j-btn-sm" onclick="startModuleRecordEdit('${moduleKey}', ${r._rowIndex})">Düzenle</button> <button type="button" class="j-btn j-btn-red j-btn-sm" onclick="deleteModuleRecord('${moduleKey}', ${r._rowIndex})">Sil</button>`;
-
-        return `<tr><td class="no-print" data-export-ignore="true" style="white-space:nowrap;">${mapBtnHtml} ${editDelHtml}</td>${cellsHtml}</tr>`;
+        return `<tr><td class="no-print" data-export-ignore="true" style="white-space:nowrap;">${(moduleKey === "Hidrant" && coords) ? `<button type="button" class="j-btn j-btn-amber j-btn-sm" onclick="focusHydrantPinOnMap(${r._rowIndex})" title="Haritada Göster"><i class="fa-solid fa-location-dot"></i></button> ` : ""}<button type="button" class="j-btn j-btn-blue j-btn-sm" onclick="startModuleRecordEdit('${moduleKey}', ${r._rowIndex})">Düzenle</button> <button type="button" class="j-btn j-btn-red j-btn-sm" onclick="deleteModuleRecord('${moduleKey}', ${r._rowIndex})">Sil</button></td>${cellsHtml}</tr>`;
       }).join("");
     }
 
@@ -2782,8 +2654,62 @@
       return { headers, rows };
     }
 
+    function groupFaultRecordsByPlate(rows) {
+      const groupsMap = new Map();
+      rows.forEach(r => {
+        const rawPlate = String(r["ARAÇ PLAKASI"] || "PLAKA BELİRTİLMEMİŞ").trim() || "PLAKA BELİRTİLMEMİŞ";
+        const key = rawPlate.toLocaleUpperCase("tr");
+        if (!groupsMap.has(key)) groupsMap.set(key, { plate: rawPlate, items: [] });
+        groupsMap.get(key).items.push(r);
+      });
+      return Array.from(groupsMap.values());
+    }
+
+    function getActiveFilterSummaryText(moduleKey) {
+      const cfg = MODULE_CONFIGS[moduleKey];
+      const parts = [];
+      const colSel = document.getElementById("modColumnFilterSelect");
+      const qInp = document.getElementById("modSearchInput");
+      if (colSel && colSel.value.trim()) parts.push(`${cfg?.filterCol || "Filtre"}: ${colSel.value.trim()}`);
+      if (qInp && qInp.value.trim()) parts.push(`Arama: "${qInp.value.trim()}"`);
+      return parts.length ? parts.join(" • ") : "Tüm Kayıtlar";
+    }
+
+    function buildGroupedFaultPrintHtml(groups, filterSummary) {
+      const subCols = ["SIRA NO", "DURUM", "ARIZA TARİHİ", "ONARIM TARİHİ", "KAYIT EDEN PERSONEL", "ONARAN YETKİLİ/FİRMA", "ARIZA AÇIKLAMASI"];
+      const sectionsHtml = groups.map(g => `
+        <div class="plate-group">
+          <div class="plate-header"><span>PLAKA: ${escapeHtml(g.plate)}</span><span>${g.items.length} Arıza Kaydı</span></div>
+          <table>
+            <thead><tr>${subCols.map(c => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${g.items.map(r => `<tr>${subCols.map(c => {
+                const raw = r[c] ?? "-";
+                const formatted = isDateColumnName(c) && String(raw).trim() !== "-" ? normalizeDateInput(raw) : raw;
+                return `<td>${escapeHtml(formatted)}</td>`;
+              }).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `).join("");
+
+      return `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><title>ARAÇ ARIZALARI RAPORU</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,sans-serif;color:#0f172a;margin:0;padding:12px}h2{font-size:14px;font-weight:800;margin:0 0 4px 0;text-transform:uppercase}.meta{font-size:11px;color:#475569;margin-bottom:12px;font-weight:700}.plate-group{margin-bottom:14px;page-break-inside:avoid}.plate-header{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#ffffff;padding:6px 10px;font-size:11.5px;font-weight:800;border-left:4px solid #f59e0b}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border:1px solid #334155;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}th{background:#e2e8f0;font-weight:800}tr:nth-child(even) td{background:#f8fafc}</style></head><body><h2>ARAÇ ARIZALARI RAPORU (PLAKAYA GÖRE GRUPLU)</h2><div class="meta">Filtre: ${escapeHtml(filterSummary)} • Tarih: ${escapeHtml(formatDateTR(new Date()))} ${escapeHtml(formatTimeTR(new Date()))}</div>${sectionsHtml}<script>window.onload=function(){window.print();window.onafterprint=function(){window.close();};};<\/script></body></html>`;
+    }
+
     function exportModulePDF(moduleKey) {
       requestProtectedAction("A4 PDF Çıktı Şifresi", () => {
+        if (moduleKey === "Arac_Arizalari") {
+          const filteredRows = getFilteredModuleRecords(moduleKey);
+          if (!filteredRows.length) { alert("Yazdırılacak araç arıza kaydı bulunamadı."); return; }
+          const groups = groupFaultRecordsByPlate(filteredRows);
+          const filterSummary = getActiveFilterSummaryText(moduleKey);
+          const printWin = window.open("", "_blank", "width=1050,height=720");
+          if (!printWin) { alert("Açılır pencere engellendi. Lütfen tarayıcıdan izin veriniz."); return; }
+          printWin.document.write(buildGroupedFaultPrintHtml(groups, filterSummary));
+          printWin.document.close();
+          return;
+        }
+
         const { headers, rows } = extractAddedRecordsTableData(moduleKey);
         if (!headers.length || !rows.length) { alert("PDF çıktısı alınacak kayıt bulunamadı."); return; }
         const printWin = window.open("", "_blank", "width=1050,height=720");
@@ -2801,6 +2727,41 @@
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, moduleKey.slice(0, 31));
         XLSX.writeFile(wb, `Eklenen_Kayitlar_${moduleKey}_${formatDateTR(new Date()).replace(/\./g, "-")}.xlsx`);
+      });
+    }
+
+    function buildFaultReportPlainText(groups, filterSummary, note) {
+      const lines = [
+        "A VARDİYASI - ARAÇ ARIZALARI RAPORU (PLAKAYA GÖRE GRUPLU)",
+        `Tarih/Saat: ${formatDateTR(new Date())} ${formatTimeTR(new Date())}`,
+        `Filtre: ${filterSummary}`
+      ];
+      if (note) lines.push(`Not: ${note}`);
+      lines.push("----------------------------------------");
+
+      groups.forEach(g => {
+        lines.push(`\n[${g.plate}] (${g.items.length} Arıza)`);
+        g.items.forEach((r, i) => {
+          lines.push(
+            `${i + 1}. ${r["SIRA NO"] || "-"} | Durum: ${r["DURUM"] || "-"} | Arıza: ${normalizeDateInput(r["ARIZA TARİHİ"] || "-")} | Onarım: ${r["ONARIM TARİHİ"] ? normalizeDateInput(r["ONARIM TARİHİ"]) : "-"} | Firma: ${r["ONARAN YETKİLİ/FİRMA"] || "-"} | Açıklama: ${r["ARIZA AÇIKLAMASI"] || "-"}`
+          );
+        });
+      });
+      return lines.join("\n");
+    }
+
+    function exportModuleEmail(moduleKey) {
+      if (moduleKey !== "Arac_Arizalari") return;
+      const filteredRows = getFilteredModuleRecords(moduleKey);
+      if (!filteredRows.length) { alert("Mail gönderilecek araç arıza kaydı bulunamadı."); return; }
+
+      requestProtectedAction("Mail Gönderme Şifresi", () => {
+        const groups = groupFaultRecordsByPlate(filteredRows);
+        const filterSummary = getActiveFilterSummaryText(moduleKey);
+        const subject = `Araç Arızaları Raporu (${filterSummary}) - ${formatDateTR(new Date())}`;
+        const bodyText = buildFaultReportPlainText(groups, filterSummary, "");
+        const mailtoUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        window.location.href = mailtoUrl;
       });
     }
   </script>
